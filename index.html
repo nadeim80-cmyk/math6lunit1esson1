@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 6 – Unit 1 – Lesson 1: Divisibility – Engineer Nadeim</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f0fff4;--main:#00b894;--teal:#00cec9;--blue:#0984e3;--purple:#6c3fc5;--pink:#fd79a8;--yellow:#ffd93d;--green:#00b894;--red:#ff4757;--orange:#e17055;--gold:#fdcb6e;--text:#2d3436;--shadow:0 8px 32px rgba(0,184,148,0.13);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);min-height:100vh;overflow-x:hidden;}
+.bg-shapes{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden;}
+.shape{position:absolute;opacity:0.07;animation:float 7s ease-in-out infinite;}
+.shape:nth-child(1){width:130px;height:130px;background:var(--main);border-radius:50%;top:4%;left:3%;}
+.shape:nth-child(2){width:90px;height:90px;background:var(--blue);top:12%;right:5%;transform:rotate(45deg);}
+.shape:nth-child(3){width:70px;height:70px;background:var(--teal);border-radius:50%;bottom:20%;left:2%;}
+.shape:nth-child(4){width:100px;height:100px;background:var(--gold);bottom:8%;right:4%;clip-path:polygon(50% 0%,0% 100%,100% 100%);}
+.shape:nth-child(5){width:60px;height:60px;background:var(--orange);top:48%;left:1%;border-radius:30% 70% 70% 30%/30% 30% 70% 70%;}
+.shape:nth-child(6){width:55px;height:55px;background:var(--purple);top:35%;right:1%;transform:rotate(30deg);}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-18px);}}
+.header{background:linear-gradient(135deg,#00b894 0%,#0984e3 50%,#6c3fc5 100%);padding:18px 20px 14px;text-align:center;position:relative;z-index:10;box-shadow:0 4px 20px rgba(0,184,148,0.35);}
+.brand{font-family:'Fredoka One',cursive;color:var(--yellow);font-size:1.1rem;letter-spacing:1px;}
+.brand-phone{color:rgba(255,255,255,0.85);font-size:0.78rem;font-weight:700;}
+.header-title{font-family:'Fredoka One',cursive;color:white;font-size:1.32rem;margin-top:4px;text-shadow:2px 2px 0 rgba(0,0,0,0.15);}
+.header-sub{color:rgba(255,255,255,0.9);font-size:0.82rem;font-weight:700;margin-top:2px;}
+.screen{display:none;position:relative;z-index:5;}
+.screen.active{display:block;}
+/* NAME */
+.name-screen{min-height:calc(100vh - 110px);display:flex;align-items:center;justify-content:center;padding:30px 20px;}
+.name-card{background:white;border-radius:28px;padding:40px 28px;box-shadow:var(--shadow);max-width:420px;width:100%;text-align:center;border:3px solid var(--yellow);}
+.name-emoji{font-size:3.8rem;margin-bottom:10px;}
+.name-title{font-family:'Fredoka One',cursive;color:var(--main);font-size:1.5rem;margin-bottom:8px;}
+.name-sub{color:#636e72;font-size:0.88rem;margin-bottom:22px;font-weight:700;line-height:1.6;}
+.name-input{width:100%;padding:14px 18px;border:3px solid #dfe6e9;border-radius:16px;font-family:'Nunito',sans-serif;font-size:1.05rem;font-weight:700;color:var(--text);outline:none;transition:border-color .2s;margin-bottom:16px;}
+.name-input:focus{border-color:var(--main);}
+.btn-start{background:linear-gradient(135deg,var(--main),var(--teal));color:white;border:none;padding:15px 36px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1.2rem;cursor:pointer;width:100%;box-shadow:0 6px 20px rgba(0,184,148,0.35);transition:transform .15s;}
+.btn-start:hover{transform:translateY(-2px);}
+/* LESSON */
+.lesson-screen{padding:14px;max-width:720px;margin:0 auto;}
+.lesson-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;background:white;border-radius:18px;padding:11px 16px;box-shadow:var(--shadow);}
+.lesson-counter{font-family:'Fredoka One',cursive;color:var(--main);font-size:0.92rem;}
+.lesson-progress-wrap{width:100%;height:10px;background:#d4fce6;border-radius:10px;margin-bottom:14px;overflow:hidden;}
+.lesson-progress-fill{height:100%;background:linear-gradient(90deg,var(--main),var(--teal));border-radius:10px;transition:width .4s ease;}
+.lesson-card{background:white;border-radius:22px;padding:22px 18px;box-shadow:var(--shadow);margin-bottom:12px;}
+.slide-title{font-family:'Fredoka One',cursive;font-size:1.22rem;color:var(--main);margin-bottom:14px;}
+.slide-body p{font-size:0.92rem;line-height:1.75;color:var(--text);margin-bottom:10px;}
+.slide-body strong{color:var(--main);}
+.ar{direction:rtl;text-align:right;font-size:0.88rem;color:#636e72;font-weight:700;margin-top:-4px;margin-bottom:10px;}
+.info-box{border-radius:16px;padding:14px 16px;margin:12px 0;}
+.info-box.green{background:#e6fff8;border-left:5px solid var(--green);}
+.info-box.blue{background:#e8f4ff;border-left:5px solid var(--blue);}
+.info-box.yellow{background:#fffbe6;border:2px solid var(--yellow);}
+.info-box.red{background:#fff0f0;border-left:5px solid var(--red);}
+.info-box.orange{background:#fff4ee;border-left:5px solid var(--orange);}
+.info-box.purple{background:#f3eeff;border-left:5px solid var(--purple);}
+.ib-title{font-family:'Fredoka One',cursive;font-size:0.98rem;margin-bottom:8px;}
+.info-box.green .ib-title{color:var(--green);}
+.info-box.blue .ib-title{color:var(--blue);}
+.info-box.yellow .ib-title{color:#7d5a00;}
+.info-box.red .ib-title{color:var(--red);}
+.info-box.orange .ib-title{color:var(--orange);}
+.info-box.purple .ib-title{color:var(--purple);}
+.info-box p,.info-box li{font-size:0.88rem;line-height:1.7;color:var(--text);}
+.info-box ul,.info-box ol{margin-left:18px;}
+.rule-box{border-radius:14px;padding:13px 16px;margin:9px 0;}
+.rule-box.r2{background:#e8f4ff;border-left:5px solid #0984e3;}
+.rule-box.r3{background:#e6fff8;border-left:5px solid #00b894;}
+.rule-box.r4{background:#fff4ee;border-left:5px solid #e17055;}
+.rule-box.r5{background:#fffbe6;border-left:5px solid #ffd93d;}
+.rule-box.r6{background:#f3eeff;border-left:5px solid #6c3fc5;}
+.rule-box.r10{background:#fff0f0;border-left:5px solid #ff4757;}
+.rule-title{font-family:'Fredoka One',cursive;font-size:0.98rem;margin-bottom:5px;}
+.rule-box.r2 .rule-title{color:#0984e3;}
+.rule-box.r3 .rule-title{color:#00b894;}
+.rule-box.r4 .rule-title{color:#e17055;}
+.rule-box.r5 .rule-title{color:#7d5a00;}
+.rule-box.r6 .rule-title{color:#6c3fc5;}
+.rule-box.r10 .rule-title{color:#ff4757;}
+.rule-box p{font-size:0.86rem;color:var(--text);line-height:1.65;}
+.rule-box .ex{color:var(--orange);font-weight:800;font-size:0.83rem;margin-top:4px;}
+.div-visual{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:12px 0;}
+.div-card{background:#e6fff8;border:2px solid var(--main);border-radius:14px;padding:12px 16px;text-align:center;min-width:130px;}
+.div-card .big{font-family:'Fredoka One',cursive;font-size:1.5rem;color:var(--main);}
+.div-card .lbl{font-size:0.75rem;color:#636e72;font-weight:700;margin-top:3px;}
+.div-card.wrong{background:#fff0f0;border-color:var(--red);}
+.div-card.wrong .big{color:var(--red);}
+.ex-box{background:#e6fff8;border-left:5px solid var(--main);border-radius:14px;padding:13px 16px;margin:12px 0;}
+.ex-title{font-family:'Fredoka One',cursive;color:var(--main);font-size:0.95rem;margin-bottom:8px;}
+.ex-step{margin-bottom:5px;font-size:0.87rem;color:var(--text);}
+.ex-ans{color:var(--green);font-weight:800;font-size:0.9rem;margin-top:6px;}
+.step-num{display:inline-block;background:var(--main);color:white;border-radius:50%;width:24px;height:24px;text-align:center;line-height:24px;font-family:'Fredoka One',cursive;font-size:0.8rem;margin-right:6px;}
+.remark-box{background:#fff3e6;border:2px solid var(--orange);border-radius:14px;padding:12px 16px;margin:12px 0;}
+.remark-box .rb-title{font-family:'Fredoka One',cursive;color:var(--orange);font-size:0.95rem;margin-bottom:8px;}
+.remark-box ol{margin-left:18px;font-size:0.86rem;color:var(--text);line-height:1.7;}
+.lesson-nav{display:flex;gap:10px;margin-top:12px;}
+.btn-lesson{flex:1;border:none;padding:14px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1rem;cursor:pointer;transition:transform .15s;}
+.btn-lesson.back{background:#d4fce6;color:var(--main);}
+.btn-lesson.fwd{background:linear-gradient(135deg,var(--teal),var(--blue));color:white;box-shadow:0 6px 18px rgba(0,206,201,0.3);}
+.btn-lesson.go-quiz{background:linear-gradient(135deg,var(--main),var(--teal));color:white;box-shadow:0 6px 18px rgba(0,184,148,0.35);}
+.btn-lesson:hover{transform:translateY(-2px);}
+.btn-lesson:disabled{opacity:.35;cursor:default;transform:none;}
+/* QUIZ */
+.quiz-screen{padding:14px;max-width:720px;margin:0 auto;}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:7px;margin-bottom:12px;background:white;border-radius:18px;padding:11px 14px;box-shadow:var(--shadow);flex-wrap:wrap;}
+.q-counter{font-family:'Fredoka One',cursive;color:var(--main);font-size:0.85rem;}
+.timer-badge{font-family:'Fredoka One',cursive;color:var(--orange);font-size:0.85rem;background:#fff3e6;padding:5px 11px;border-radius:50px;}
+.streak-badge{font-family:'Fredoka One',cursive;color:var(--red);font-size:0.85rem;background:#fff0f0;padding:5px 11px;border-radius:50px;}
+.points-badge{font-family:'Fredoka One',cursive;color:var(--teal);font-size:0.85rem;background:#e0fffa;padding:5px 11px;border-radius:50px;}
+.progress-bar-wrap{width:100%;height:10px;background:#d4fce6;border-radius:10px;margin-bottom:14px;overflow:hidden;}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--main),var(--teal));border-radius:10px;transition:width .5s ease;}
+.q-card{background:white;border-radius:22px;padding:20px 16px;box-shadow:var(--shadow);margin-bottom:12px;}
+.q-num{font-family:'Fredoka One',cursive;font-size:0.8rem;color:var(--pink);margin-bottom:5px;}
+.badge-row{margin-bottom:8px;}
+.source-tag{display:inline-block;padding:3px 11px;border-radius:50px;font-size:0.7rem;font-weight:800;margin-right:5px;margin-bottom:5px;}
+.source-tag.exam{background:#fff0f0;color:var(--red);border:1px solid #ffb8bf;}
+.source-tag.book{background:#e6fff8;color:var(--main);border:1px solid #a0e9d3;}
+.source-tag.extra{background:#e8f4ff;color:var(--blue);border:1px solid #a9d4ff;}
+.topic-badge{display:inline-block;padding:4px 11px;border-radius:50px;font-size:0.72rem;font-weight:800;margin-right:5px;margin-bottom:5px;}
+.q-text{font-family:'Fredoka One',cursive;font-size:0.98rem;color:var(--text);margin-bottom:10px;line-height:1.6;white-space:pre-line;}
+.q-ar{direction:rtl;text-align:right;font-size:0.87rem;color:#636e72;font-weight:700;margin-bottom:12px;}
+.options{display:flex;flex-direction:column;gap:9px;}
+.option-btn{background:#f0fff4;border:3px solid #a0e9d3;border-radius:14px;padding:12px 14px;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.93rem;color:var(--text);cursor:pointer;transition:all .2s;text-align:center;}
+.option-btn:hover:not(:disabled){background:#d4fce6;border-color:var(--main);transform:translateY(-2px);}
+.option-btn.correct{background:#d4fce6;border-color:var(--green);color:#00875a;}
+.option-btn.wrong{background:#ffe0e6;border-color:var(--red);color:var(--red);}
+.option-btn:disabled{cursor:default;}
+.action-row{display:flex;justify-content:center;gap:9px;margin-bottom:11px;flex-wrap:wrap;}
+.hint-btn{background:linear-gradient(135deg,var(--yellow),var(--orange));border:none;border-radius:50px;padding:9px 18px;font-family:'Fredoka One',cursive;font-size:0.85rem;color:white;cursor:pointer;box-shadow:0 4px 14px rgba(255,154,0,.35);display:flex;align-items:center;gap:5px;transition:transform .15s;}
+.hint-btn:hover{transform:scale(1.04);}
+.scratch-btn{background:linear-gradient(135deg,#a29bfe,#6c5ce7);}
+.steps-box{background:linear-gradient(135deg,#e6fff8,#d4fce6);border:2px solid var(--main);border-radius:13px;padding:12px 15px;margin-bottom:11px;display:none;animation:slideDown .3s ease;}
+.steps-box .steps-title{font-family:'Fredoka One',cursive;color:var(--main);font-size:0.9rem;margin-bottom:7px;}
+.steps-box ol{margin-left:16px;font-size:0.83rem;color:#005a3a;font-weight:700;line-height:1.75;}
+@keyframes slideDown{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
+.scratchpad-box{background:#fafafa;border:2px dashed #b2bec3;border-radius:13px;padding:9px;margin-bottom:11px;display:none;}
+.scratchpad-title{font-family:'Fredoka One',cursive;font-size:0.8rem;color:#636e72;margin-bottom:5px;}
+#scratchCanvas{width:100%;height:180px;background:white;border-radius:9px;touch-action:none;display:block;border:1px solid #dfe6e9;cursor:crosshair;}
+.btn-clear-scratch{margin-top:7px;background:#d4fce6;color:var(--main);border:none;padding:6px 14px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:0.78rem;cursor:pointer;}
+.feedback-box{border-radius:13px;padding:11px 14px;margin-top:11px;font-weight:700;font-size:0.9rem;display:none;animation:slideDown .3s ease;}
+.feedback-box.correct{background:#d4fce6;color:#00875a;border:2px solid var(--green);}
+.feedback-box.wrong{background:#ffe0e6;color:var(--red);border:2px solid var(--red);}
+.btn-next{background:linear-gradient(135deg,var(--teal),var(--blue));color:white;border:none;padding:14px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1.05rem;cursor:pointer;width:100%;box-shadow:0 6px 20px rgba(0,206,201,.35);transition:transform .15s;margin-top:11px;display:none;}
+.btn-next:hover{transform:translateY(-2px);}
+/* RESULT */
+.result-screen{padding:18px;max-width:720px;margin:0 auto;}
+.result-card{background:white;border-radius:26px;padding:28px 22px;box-shadow:var(--shadow);text-align:center;margin-bottom:14px;}
+.result-emoji{font-size:3.8rem;margin-bottom:7px;}
+.result-title{font-family:'Fredoka One',cursive;font-size:1.75rem;color:var(--main);margin-bottom:5px;}
+.result-name{font-size:0.95rem;color:#636e72;font-weight:700;margin-bottom:18px;}
+.score-circle{width:135px;height:135px;border-radius:50%;background:linear-gradient(135deg,var(--main),var(--teal));display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 18px;box-shadow:0 8px 24px rgba(0,184,148,.35);}
+.score-num{font-family:'Fredoka One',cursive;font-size:2.2rem;color:white;line-height:1;}
+.score-label{font-size:0.7rem;color:rgba(255,255,255,.85);font-weight:700;}
+.stats-row{display:flex;justify-content:center;gap:12px;margin-bottom:18px;flex-wrap:wrap;}
+.stat-box{border-radius:14px;padding:12px 18px;min-width:85px;text-align:center;}
+.stat-box.s-correct{background:#d4fce6;border:2px solid var(--green);}
+.stat-box.s-wrong{background:#ffe0e6;border:2px solid var(--red);}
+.stat-box.s-time{background:#fff3e6;border:2px solid var(--orange);}
+.stat-num{font-family:'Fredoka One',cursive;font-size:1.75rem;}
+.stat-box.s-correct .stat-num{color:#00875a;}
+.stat-box.s-wrong .stat-num{color:var(--red);}
+.stat-box.s-time .stat-num{color:var(--orange);}
+.stat-lbl{font-size:0.76rem;font-weight:700;color:#636e72;margin-top:2px;}
+.badges-row{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-bottom:5px;}
+.badge-chip{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,var(--gold),var(--orange));color:white;padding:7px 14px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:0.8rem;box-shadow:0 4px 12px rgba(225,112,85,.3);animation:pop .4s ease forwards;}
+.report-card{background:white;border-radius:22px;padding:20px;box-shadow:var(--shadow);margin-bottom:14px;border-left:6px solid var(--main);}
+.report-title{font-family:'Fredoka One',cursive;color:var(--main);font-size:1.1rem;margin-bottom:12px;}
+.report-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:0.86rem;font-weight:700;color:var(--text);}
+.report-row:last-of-type{border-bottom:none;}
+.report-row span:last-child{color:var(--main);}
+.report-suggestion{background:#e6fff8;border-radius:11px;padding:11px 13px;margin-top:11px;font-size:0.84rem;font-weight:700;color:#005a3a;}
+.corrections-card{background:white;border-radius:22px;padding:20px;box-shadow:var(--shadow);margin-bottom:14px;border-left:6px solid var(--red);}
+.corrections-title{font-family:'Fredoka One',cursive;color:var(--red);font-size:1.1rem;margin-bottom:12px;}
+.correction-item{background:#fff8f9;border-radius:13px;padding:11px 13px;margin-bottom:9px;border:1px solid #ffd6dc;}
+.corr-q{font-weight:700;color:var(--text);font-size:0.85rem;margin-bottom:5px;}
+.corr-your{color:var(--red);font-size:0.82rem;}
+.corr-right{color:var(--green);font-weight:800;font-size:0.85rem;margin-top:3px;}
+.btn-whatsapp{background:linear-gradient(135deg,#25D366,#128C7E);color:white;border:none;padding:15px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1.1rem;cursor:pointer;width:100%;box-shadow:0 6px 20px rgba(37,211,102,.35);transition:transform .15s;margin-bottom:11px;display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;}
+.btn-whatsapp:hover{transform:translateY(-2px);}
+.btn-retry-wrong{background:linear-gradient(135deg,var(--blue),var(--teal));color:white;border:none;padding:13px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1rem;cursor:pointer;width:100%;box-shadow:0 6px 18px rgba(9,132,227,.3);margin-bottom:11px;transition:transform .15s;}
+.btn-retry-wrong:hover{transform:translateY(-2px);}
+.btn-retry-wrong.disabled{opacity:.5;cursor:default;}
+.btn-retry{background:linear-gradient(135deg,var(--orange),var(--gold));color:white;border:none;padding:13px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1rem;cursor:pointer;width:100%;box-shadow:0 6px 18px rgba(225,112,85,.35);transition:transform .15s;}
+.btn-retry:hover{transform:translateY(-2px);}
+@keyframes pop{0%{transform:scale(0);opacity:0;}70%{transform:scale(1.3);}100%{transform:scale(1);opacity:1;}}
+</style>
+</head>
+<body>
+<div class="bg-shapes"><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="shape"></div></div>
+<div class="header">
+  <div class="brand">⭐ ENGINEER NADEIM ⭐</div>
+  <div class="brand-phone">📞 01061782782</div>
+  <div class="header-title">📖 Lesson 1: Divisibility — القسمة</div>
+  <div class="header-sub">Grade 6 — Unit 1: Divisibility, Factors and Multiples — Concept 1</div>
+</div>
+
+<!-- NAME SCREEN -->
+<div id="nameScreen" class="screen active">
+  <div class="name-screen">
+    <div class="name-card">
+      <div class="name-emoji">🔢</div>
+      <div class="name-title">Hello, Math Star! 👋</div>
+      <div class="name-sub">هنتعلم القسمة والعوامل والمضاعفات! 🚀<br>Enter your name to begin.</div>
+      <input type="text" class="name-input" id="studentName" placeholder="Your name here..." maxlength="40"/>
+      <button class="btn-start" onclick="_sl()">📖 Start the Lesson!</button>
+    </div>
+  </div>
+</div>
+
+<!-- LESSON SCREEN -->
+<div id="lessonScreen" class="screen">
+  <div class="lesson-screen">
+    <div class="lesson-top">
+      <div class="lesson-counter">📖 Slide <span id="lessonNum">1</span> of <span id="lessonTotal">1</span></div>
+    </div>
+    <div class="lesson-progress-wrap"><div class="lesson-progress-fill" id="lessonProgressFill"></div></div>
+    <div class="lesson-card" id="lessonCardContent"></div>
+    <div class="lesson-nav">
+      <button class="btn-lesson back" id="btnLessonBack" onclick="_lb()">⬅️ Back</button>
+      <button class="btn-lesson fwd" id="btnLessonFwd" onclick="_lf()">Next ➡️</button>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div id="quizScreen" class="screen">
+  <div class="quiz-screen">
+    <div class="quiz-top">
+      <div class="q-counter">Q<span id="qNum">1</span>/<span id="qTotal">25</span></div>
+      <div class="timer-badge">⏱️ <span id="qTimer">0</span>s</div>
+      <div class="streak-badge">🔥 <span id="streakLive">0</span></div>
+      <div class="points-badge">⭐ <span id="pointsLive">0</span> pts</div>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="q-card">
+      <div class="q-num" id="qNumLabel">Q1</div>
+      <div id="badgeRow" class="badge-row"></div>
+      <div class="q-text" id="qText"></div>
+      <div class="q-ar" id="qAr"></div>
+      <div class="action-row">
+        <button class="hint-btn" onclick="_sh()">💡 Hint</button>
+        <button class="hint-btn scratch-btn" onclick="_ts()">✏️ Scratchpad</button>
+      </div>
+      <div class="steps-box" id="stepsBox"></div>
+      <div class="scratchpad-box" id="scratchpadBox">
+        <div class="scratchpad-title">✏️ Work it out here:</div>
+        <canvas id="scratchCanvas"></canvas>
+        <button class="btn-clear-scratch" onclick="_cs()">🧹 Clear</button>
+      </div>
+      <div class="options" id="optionsGrid"></div>
+      <div class="feedback-box" id="feedbackBox"></div>
+      <button class="btn-next" id="btnNext" onclick="_nq()">Next ➡️</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT SCREEN -->
+<div id="resultScreen" class="screen">
+  <div class="result-screen">
+    <div class="result-card">
+      <div class="result-emoji" id="resultEmoji">🏆</div>
+      <div class="result-title" id="resultTitle">Amazing!</div>
+      <div class="result-name" id="resultName"></div>
+      <div class="score-circle"><div class="score-num" id="scoreNum">0</div><div class="score-label" id="scoreLabel">OUT OF 25</div></div>
+      <div class="stats-row">
+        <div class="stat-box s-correct"><div class="stat-num" id="statCorrect">0</div><div class="stat-lbl">✅ Correct</div></div>
+        <div class="stat-box s-wrong"><div class="stat-num" id="statWrong">0</div><div class="stat-lbl">❌ Wrong</div></div>
+        <div class="stat-box s-time"><div class="stat-num" id="statAvgTime">0s</div><div class="stat-lbl">⏱️ Avg</div></div>
+      </div>
+      <div id="starRow" style="font-size:1.9rem;margin-bottom:9px;"></div>
+      <div class="badges-row" id="badgesRow"></div>
+      <div id="gradeMsg" style="font-family:'Fredoka One',cursive;font-size:0.98rem;color:#636e72;margin-top:7px;"></div>
+    </div>
+    <div class="report-card">
+      <div class="report-title">📋 Final Report</div>
+      <div class="report-row"><span>🎯 Accuracy</span><span id="repAccuracy">0%</span></div>
+      <div class="report-row"><span>⚡ Speed</span><span id="repSpeed">—</span></div>
+      <div class="report-row"><span>💪 Strengths</span><span id="repStrengths">—</span></div>
+      <div class="report-row"><span>📌 Needs Practice</span><span id="repWeak">—</span></div>
+      <div class="report-suggestion" id="repSuggestion"></div>
+    </div>
+    <div class="corrections-card" id="correctionsCard" style="display:none">
+      <div class="corrections-title">📝 Corrections — تعلّم من أخطائك!</div>
+      <div id="correctionsList"></div>
+    </div>
+    <button class="btn-retry-wrong" id="btnRetryWrong" onclick="_rw()">🔁 Retry Wrong Questions Only</button>
+    <a id="waLink" class="btn-whatsapp" href="#" target="_blank">📲 Send Result to Engineer Nadeim</a>
+    <button class="btn-retry" onclick="_rq()">🔄 Try Again!</button>
+  </div>
+</div>
+
+<!-- RETRY RESULT -->
+<div id="retryResultScreen" class="screen">
+  <div class="result-screen">
+    <div class="result-card">
+      <div class="result-emoji" id="retryEmoji">🔁</div>
+      <div class="result-title">Retry Complete!</div>
+      <div class="result-name" id="retryName"></div>
+      <div class="score-circle"><div class="score-num" id="retryScoreNum">0</div><div class="score-label" id="retryScoreLabel">FIXED</div></div>
+      <div id="retryMsg" style="font-family:'Fredoka One',cursive;font-size:0.98rem;color:#636e72;margin-bottom:9px;"></div>
+    </div>
+    <button class="btn-retry-wrong" id="btnRetryAgain" onclick="_ra()" style="display:none">🔁 Retry Still-Wrong</button>
+    <button class="btn-retry" onclick="_ss('resultScreen')">⬅️ Back to Report</button>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+// Tamper protection
+setTimeout(function(){
+  const _chk=setInterval(function(){
+    const _b=document.querySelector('.brand');
+    if(!_b||_b.textContent.trim()!=='⭐ ENGINEER NADEIM ⭐'){
+      document.body.innerHTML='<div style="font-family:sans-serif;text-align:center;padding:40px;color:red;font-size:1.2rem">⛔ هذا الملف محمي ولا يمكن تعديله.</div>';
+      clearInterval(_chk);
+    }
+  },3000);
+},1500);
+
+// =================== LESSON SLIDES ===================
+const _LS=[
+{t:"🔍 Learn 1 — What is Divisibility? — ما هي القسمة؟",h:`
+<div class="slide-body">
+<p>Imagine you have <strong>13 balloons</strong> and <strong>15 candy bars</strong>. Can you divide them equally among 3 friends?</p>
+<p class="ar">تخيل أن معك 13 بالونة و15 حلوى. هل يمكن تقسيمها بالتساوي على 3 أصدقاء؟</p>
+<div class="div-visual">
+  <div class="div-card wrong"><div class="big">13 ÷ 3</div><div>= 4 R <strong style="color:var(--red)">1</strong></div><div class="lbl">❌ NOT Divisible</div></div>
+  <div class="div-card"><div class="big">15 ÷ 3</div><div>= 5 R <strong style="color:var(--green)">0</strong></div><div class="lbl">✅ Divisible</div></div>
+</div>
+<div class="info-box green"><div class="ib-title">📋 Generally — عموماً</div>
+<p><strong>Any number is divisible by another if the remainder of the division is ZERO.</strong></p>
+<p class="ar">أي عدد يكون قابلاً للقسمة على عدد آخر إذا كان باقي القسمة = صفر</p></div>
+<div class="info-box yellow"><div class="ib-title">🔑 Key Vocabulary — المصطلحات</div>
+<ul>
+<li><strong>Dividend</strong> — المقسوم: the number being divided</li>
+<li><strong>Divisor</strong> — المقسوم عليه: the number we divide by</li>
+<li><strong>Quotient</strong> — الخارج: the result</li>
+<li><strong>Remainder</strong> — الباقي: what is left over</li>
+</ul></div>
+</div>`},
+
+{t:"📏 Divisibility Rules — قواعد القسمة",h:`
+<div class="slide-body">
+<p>These rules help you check if a number is divisible <strong>without dividing!</strong></p>
+<p class="ar">هذه القواعد تساعدك على معرفة قابلية القسمة بدون قسمة فعلية!</p>
+<div class="rule-box r2"><div class="rule-title">📘 Rule of 2 — قاعدة القسمة على 2</div>
+<p>All <strong>even numbers</strong> are divisible by 2. (Ones digit: 0, 2, 4, 6, or 8)</p>
+<div class="ex">✅ Examples: 12, 46, 780 &nbsp;|&nbsp; ❌ 13, 57, 341</div></div>
+<div class="rule-box r3"><div class="rule-title">📗 Rule of 3 — قاعدة القسمة على 3</div>
+<p>A number is divisible by 3 if the <strong>sum of its digits</strong> is divisible by 3.</p>
+<div class="ex">✅ 93: 9+3=12, 12÷3=4 ✅ &nbsp;|&nbsp; ❌ 92: 9+2=11, 11÷3=3 R2 ❌</div></div>
+<div class="rule-box r4"><div class="rule-title">📙 Rule of 4 — قاعدة القسمة على 4</div>
+<p>A number is divisible by 4 if its <strong>last two digits</strong> (tens & ones) form a number divisible by 4. (Or if last two digits are both zeros.)</p>
+<div class="ex">✅ 224: last two=24, 24÷4=6 ✅ &nbsp;|&nbsp; ✅ 600: ends in 00 ✅</div></div>
+<div class="rule-box r5"><div class="rule-title">📒 Rule of 5 — قاعدة القسمة على 5</div>
+<p>Ones digit is <strong>0 or 5</strong>.</p>
+<div class="ex">✅ 10, 45, 595, 396,540 &nbsp;|&nbsp; ❌ 13, 62, 384</div></div>
+</div>`},
+
+{t:"📏 More Divisibility Rules — المزيد من قواعد القسمة",h:`
+<div class="slide-body">
+<div class="rule-box r6"><div class="rule-title">📓 Rule of 6 — قاعدة القسمة على 6</div>
+<p>A number is divisible by 6 if it is divisible by <strong>both 2 and 3</strong>. (Ones digit is even AND sum of digits divisible by 3)</p>
+<div class="ex">✅ 630: Ones=0 (even ✅), 6+3+0=9 (÷3 ✅) → divisible by 6 ✅</div></div>
+<div class="rule-box r10"><div class="rule-title">📕 Rule of 10 — قاعدة القسمة على 10</div>
+<p>Ones digit is <strong>0</strong>.</p>
+<div class="ex">✅ 200, 30, 67,890 &nbsp;|&nbsp; ❌ 105, 57, 3,241</div></div>
+<div class="remark-box"><div class="rb-title">⚠️ Remember — تذكر</div>
+<ul style="margin-left:18px;font-size:0.86rem;line-height:1.75;color:var(--text);">
+<li><strong>Even numbers</strong>: last digit is 0, 2, 4, 6, or 8</li>
+<li><strong>Odd numbers</strong>: last digit is 1, 3, 5, 7, or 9</li>
+</ul></div>
+<div class="remark-box" style="background:#e8f4ff;border:2px solid var(--blue);"><div class="rb-title" style="color:var(--blue);">📌 Special Remarks — ملاحظات مهمة</div>
+<ol>
+<li>Each whole number is divisible by <strong>1</strong></li>
+<li>Each whole number except zero is divisible by <strong>itself</strong></li>
+<li>Zero is divisible by any whole number <strong>except itself</strong></li>
+</ol></div>
+</div>`},
+
+{t:"🔗 Learn 2 — Divisibility, Factors & Multiples",h:`
+<div class="slide-body">
+<p>We know that <strong>3 × 5 = 15</strong>, so 3 and 5 are <strong>factors</strong> of 15:</p>
+<div class="info-box blue"><div class="ib-title">💡 Key Connections — الروابط المهمة</div>
+<ul>
+<li>15 is the product of factor 3 by a whole number → <strong>15 is a multiple of 3</strong></li>
+<li>15 is the product of factor 5 by a whole number → <strong>15 is a multiple of 5</strong></li>
+<li>In the division of 15 by 3, remainder = 0 → <strong>15 is divisible by 3</strong></li>
+<li>In the division of 15 by 5, remainder = 0 → <strong>15 is divisible by 5</strong></li>
+</ul></div>
+<div class="info-box green"><div class="ib-title">⭐ Key Rule — القاعدة الأساسية</div>
+<p style="font-size:1rem;font-weight:800;text-align:center;">"is a multiple of" ≡ "is divisible by"</p>
+<p class="ar">"مضاعف لـ" = "قابل للقسمة على"</p></div>
+<div class="info-box yellow"><div class="ib-title">📋 Generally — عموماً</div>
+<ul>
+<li>If a number is a <strong>multiple</strong> of another → it is necessarily <strong>divisible</strong> by it</li>
+<li>If a number is <strong>divisible</strong> by another → it is necessarily a <strong>multiple</strong> of it</li>
+</ul></div>
+<div class="ex-box"><div class="ex-title">📖 Example 3 (from book):</div>
+<div class="ex-step">a. If 8×9=72 → 72 is divisible by <strong>8</strong> or <strong>9</strong></div>
+<div class="ex-step">b. If 36 is a multiple of 9 → 36 is <strong>divisible</strong> by 9</div>
+<div class="ex-step">c. If 412 is divisible by 4 → 4 is called a <strong>factor</strong> of 412</div></div>
+</div>`},
+
+{t:"🌟 Ready for the Quiz!",h:`
+<div class="slide-body">
+<p>Excellent work! You've completed Lesson 1! 🎉</p>
+<p class="ar">ممتاز! أنهيت الدرس الأول بنجاح! 🎉</p>
+<div class="info-box green"><div class="ib-title">📋 What you've learned — ما تعلمته</div>
+<ul>
+<li>✅ Definition of divisibility — تعريف القسمة</li>
+<li>✅ Divisibility rule of 2 — قاعدة القسمة على 2</li>
+<li>✅ Divisibility rule of 3 — قاعدة القسمة على 3</li>
+<li>✅ Divisibility rule of 4 — قاعدة القسمة على 4</li>
+<li>✅ Divisibility rule of 5 — قاعدة القسمة على 5</li>
+<li>✅ Divisibility rule of 6 — قاعدة القسمة على 6</li>
+<li>✅ Divisibility rule of 10 — قاعدة القسمة على 10</li>
+<li>✅ Factors, Multiples & Divisibility — العوامل والمضاعفات</li>
+</ul></div>
+<div class="info-box yellow"><div class="ib-title">📝 Quiz: 25 Questions — اختبار: 25 سؤال</div>
+<p>From school book examples & exam papers ✅</p>
+<p class="ar">من الكتاب وامتحانات الجمهورية والمحافظات!</p></div>
+</div>`}
+];
+
+// =================== QUIZ QUESTIONS ===================
+const _Q=Object.freeze([
+// ---- RULE OF 2 ----
+Object.freeze({src:'book',tag:'Example 1',sec:'Rule of 2',
+q:"Which of the following is divisible by 2?",
+qa:"أي الأعداد التالية قابل للقسمة على 2؟",
+o:["A. 61","B. 823","C. 374","D. 117"],c:2,
+s:["Rule of 2: last digit must be 0,2,4,6, or 8","61→1 ❌ | 823→3 ❌ | 374→4 ✅ | 117→7 ❌","Answer: C ✅"],
+sa:"قاعدة 2: الرقم الأخير يجب أن يكون زوجياً. 374 آخر رقم فيه 4 ✅"}),
+
+Object.freeze({src:'exam',tag:'Kalyoubia 25',sec:'Rule of 2',
+q:"Any ________ number is divisible by 2.",
+qa:"أي عدد ________ قابل للقسمة على 2",
+o:["A. whole","B. prime","C. odd","D. even"],c:3,
+s:["Rule of 2: ALL even numbers are divisible by 2","Even numbers end in 0, 2, 4, 6, or 8","Answer: D ✅"],
+sa:"قاعدة 2: كل الأعداد الزوجية قابلة للقسمة على 2 ✅"}),
+
+// ---- RULE OF 3 ----
+Object.freeze({src:'book',tag:'Example 1',sec:'Rule of 3',
+q:"The number ________ is divisible by 3.\nWhich answer is correct?",
+qa:"أي الأعداد التالية قابل للقسمة على 3؟",
+o:["A. 335","B. 235","C. 1,175","D. 222"],c:3,
+s:["Rule of 3: sum of digits divisible by 3","335: 3+3+5=11 ❌ | 235: 2+3+5=10 ❌","1,175: 1+1+7+5=14 ❌ | 222: 2+2+2=6 ✅","Answer: D ✅"],
+sa:"222: 2+2+2=6 وهو قابل للقسمة على 3 ✅"}),
+
+Object.freeze({src:'exam',tag:'Beheira-Hosh Essa 25',sec:'Rule of 3',
+q:"The number ________ is divisible by 3.",
+qa:"أي الأعداد التالية قابل للقسمة على 3؟",
+o:["A. 1,123","B. 314","C. 410","D. 612"],c:3,
+s:["Rule of 3: sum of digits divisible by 3","1123: 1+1+2+3=7 ❌ | 314: 3+1+4=8 ❌","410: 4+1+0=5 ❌ | 612: 6+1+2=9 ✅","Answer: D ✅"],
+sa:"612: 6+1+2=9 وهو قابل للقسمة على 3 ✅"}),
+
+Object.freeze({src:'exam',tag:'Menofia-Sheben El Kom 25',sec:'Rule of 3',
+q:"The number 801 is divisible by ________.",
+qa:"العدد 801 قابل للقسمة على ________",
+o:["A. 10","B. 2","C. 3","D. 4"],c:2,
+s:["Check 801: last digit=1 (odd→not÷2 ❌, not÷10 ❌)","Last two digits=01 → 01÷4 ❌","Sum of digits: 8+0+1=9 → 9÷3=3 ✅","Answer: C ✅"],
+sa:"801: 8+0+1=9 قابل للقسمة على 3 ✅"}),
+
+// ---- RULE OF 4 ----
+Object.freeze({src:'book',tag:'Example 1',sec:'Rule of 4',
+q:"Which of the following is divisible by 4?",
+qa:"أي الأعداد التالية قابل للقسمة على 4؟",
+o:["A. 3,016","B. 8,130","C. 8,014","D. 1,618"],c:0,
+s:["Rule of 4: last two digits divisible by 4","3,016 → 16÷4=4 ✅","8,130 → 30÷4=7 R2 ❌","Answer: A ✅"],
+sa:"3,016: آخر رقمين هما 16 وهو قابل للقسمة على 4 ✅"}),
+
+Object.freeze({src:'exam',tag:'Souhag-Akhmem 25',sec:'Rule of 4',
+q:"The number ________ is NOT divisible by 4.",
+qa:"أي الأعداد التالية غير قابل للقسمة على 4؟",
+o:["A. 312","B. 520","C. 716","D. 434"],c:3,
+s:["Rule of 4: check last two digits","312: 12÷4=3 ✅ | 520: 20÷4=5 ✅","716: 16÷4=4 ✅ | 434: 34÷4=8 R2 ❌","Answer: D (434 is NOT divisible by 4) ✅"],
+sa:"434: آخر رقمين 34 وهو غير قابل للقسمة على 4 ❌"}),
+
+// ---- RULE OF 5 ----
+Object.freeze({src:'book',tag:'Example 1',sec:'Rule of 5',
+q:"The number ________ is divisible by 5.",
+qa:"أي الأعداد التالية قابل للقسمة على 5؟",
+o:["A. 2,400","B. 3,551","C. 54","D. 207"],c:0,
+s:["Rule of 5: last digit must be 0 or 5","2,400 → last digit=0 ✅","3,551 → last digit=1 ❌","Answer: A ✅"],
+sa:"2,400: آخر رقم هو 0 فهو قابل للقسمة على 5 ✅"}),
+
+// ---- RULE OF 6 ----
+Object.freeze({src:'book',tag:'Example 1',sec:'Rule of 6',
+q:"Which of the following is divisible by 6?",
+qa:"أي الأعداد التالية قابل للقسمة على 6؟",
+o:["A. 130","B. 250","C. 75","D. 120"],c:3,
+s:["Rule of 6: must be divisible by BOTH 2 AND 3","120: last digit=0 (even ✅), 1+2+0=3 (÷3 ✅) → ✅","130: 1+3+0=4 ❌ | 250: 2+5+0=7 ❌ | 75: odd ❌","Answer: D ✅"],
+sa:"120: آخر رقم 0 (زوجي ✅) و 1+2+0=3 (قابل للقسمة على 3 ✅) → قابل للقسمة على 6 ✅"}),
+
+Object.freeze({src:'exam',tag:'Gharbia 25',sec:'Rule of 6',
+q:"The number 1,132 is divisible by ________.",
+qa:"العدد 1,132 قابل للقسمة على ________",
+o:["A. 4","B. 5","C. 6","D. 10"],c:0,
+s:["1,132: last two digits=32, 32÷4=8 ✅","Last digit=2 (not 0 or 5 → not ÷5 or ÷10)","1+1+3+2=7 (not ÷3 → not ÷6)","Answer: A — divisible by 4 ✅"],
+sa:"1,132: آخر رقمين 32 وهو قابل للقسمة على 4 ✅"}),
+
+Object.freeze({src:'exam',tag:'Menofia-Menof 25',sec:'Rule of 6',
+q:"Which of the following is divisible by 2, 5 and 6?",
+qa:"أي الأعداد التالية قابل للقسمة على 2 و5 و6؟",
+o:["A. 15","B. 256","C. 75","D. 30"],c:3,
+s:["Must end in 0 (for ÷2 and ÷5) AND sum of digits ÷3 (for ÷6)","30: ends in 0 ✅, 3+0=3 ÷3 ✅, even ✅ → all three ✅","15: odd, not ÷2 | 256: not ÷5 | 75: odd, not ÷2","Answer: D ✅"],
+sa:"30: ينتهي بـ0 ✅ ومجموع أرقامه=3 قابل للقسمة على 3 ✅"}),
+
+// ---- RULE OF 10 ----
+Object.freeze({src:'book',tag:'Example 1',sec:'Rule of 10',
+q:"Which of the following is divisible by 10?",
+qa:"أي الأعداد التالية قابل للقسمة على 10؟",
+o:["A. 375","B. 312","C. 700","D. 7,002"],c:2,
+s:["Rule of 10: ones digit must be 0","375→5 ❌ | 312→2 ❌ | 700→0 ✅ | 7,002→2 ❌","Answer: C ✅"],
+sa:"700: آخر رقم هو 0 فهو قابل للقسمة على 10 ✅"}),
+
+Object.freeze({src:'exam',tag:'Rule of 10',sec:'Rule of 10',
+q:"If the Ones digit of a number is 0, then it is always divisible by ________.",
+qa:"إذا كان رقم الآحاد لعدد ما هو 0، فإنه دائماً قابل للقسمة على ________",
+o:["A. 0","B. 3","C. 6","D. 10"],c:3,
+s:["Rule of 10: any number ending in 0 is divisible by 10","Answer: D ✅"],
+sa:"أي عدد ينتهي بـ 0 يكون قابلاً للقسمة على 10 ✅"}),
+
+// ---- COMBINED RULES ----
+Object.freeze({src:'book',tag:'Example 1',sec:'Combined Rules',
+q:"Which of the following is divisible by 2 and 5?",
+qa:"أي الأعداد التالية قابل للقسمة على 2 و5 معاً؟",
+o:["A. 115","B. 312","C. 725","D. 750"],c:3,
+s:["Must be divisible by both 2 (even) AND 5 (ends in 0 or 5)","→ Must end in 0","115→5 (÷5 ✅ but odd ❌) | 312→2 (even ✅ but not ÷5 ❌)","725→5 (÷5 ✅ but odd ❌) | 750→0 ✅✅","Answer: D ✅"],
+sa:"للقسمة على 2 و5 معاً، يجب أن ينتهي العدد بـ 0. 750 ✅"}),
+
+Object.freeze({src:'book',tag:'Example 1',sec:'Combined Rules',
+q:"Which of the following is divisible by 3 and 5?",
+qa:"أي الأعداد التالية قابل للقسمة على 3 و5؟",
+o:["A. 130","B. 250","C. 75","D. 85"],c:2,
+s:["Must end in 0 or 5 (÷5) AND sum of digits ÷3","75: ends in 5 ✅, 7+5=12 ÷3 ✅","130: 1+3+0=4 ❌ | 250: 2+5+0=7 ❌ | 85: 8+5=13 ❌","Answer: C ✅"],
+sa:"75: ينتهي بـ5 ✅ ومجموع أرقامه 12 قابل للقسمة على 3 ✅"}),
+
+Object.freeze({src:'book',tag:'Example 1',sec:'Combined Rules',
+q:"Which of the following is divisible by 2, 3 and 5?",
+qa:"أي الأعداد التالية قابل للقسمة على 2 و3 و5؟",
+o:["A. 15","B. 30","C. 75","D. 320"],c:1,
+s:["Must end in 0 (÷2 and ÷5) AND sum of digits ÷3","30: ends in 0 ✅, 3+0=3 ÷3 ✅ → All 3! ✅","15: odd ❌ | 75: odd ❌ | 320: 3+2+0=5 ❌","Answer: B ✅"],
+sa:"30: ينتهي بـ0 ✅ و 3+0=3 قابل للقسمة على 3 ✅"}),
+
+Object.freeze({src:'book',tag:'Example 1',sec:'Combined Rules',
+q:"The number ________ is divisible by 3 and 4.",
+qa:"أي الأعداد التالية قابل للقسمة على 3 و4؟",
+o:["A. 435","B. 524","C. 414","D. 228"],c:3,
+s:["Must satisfy rule of 3 (sum÷3) AND rule of 4 (last two digits÷4)","228: 2+2+8=12 ÷3 ✅, last two=28÷4=7 ✅","435: 4+3+5=12 ✅ but 35÷4 R3 ❌","524: 5+2+4=11 ❌ | 414: last two=14 ❌","Answer: D ✅"],
+sa:"228: مجموع الأرقام=12 قابل للقسمة على 3 ✅ وآخر رقمين 28 قابل للقسمة على 4 ✅"}),
+
+Object.freeze({src:'exam',tag:'Cairo-West 25',sec:'Combined Rules',
+q:"The number ________ is divisible by both 2 and 5.",
+qa:"أي الأعداد التالية قابل للقسمة على 2 و5 معاً؟",
+o:["A. 206","B. 425","C. 524","D. 620"],c:3,
+s:["Must end in 0 (÷2 and ÷5 together → ones digit=0)","206→6 (÷2 ✅, ÷5? ❌) | 425→5 (÷5 ✅, ÷2? ❌)","524→4 (÷2 ✅, ÷5? ❌) | 620→0 ✅✅","Answer: D ✅"],
+sa:"620 ينتهي بـ0 → قابل للقسمة على 2 و5 معاً ✅"}),
+
+Object.freeze({src:'exam',tag:'Cairo-Mokatam 25',sec:'Combined Rules',
+q:"The number ________ is divisible by 2 and 3.",
+qa:"أي الأعداد التالية قابل للقسمة على 2 و3؟",
+o:["A. 514","B. 632","C. 332","D. 444"],c:3,
+s:["Must be even (÷2) AND sum of digits ÷3","444: even ✅, 4+4+4=12 ÷3 ✅","514: even ✅ but 5+1+4=10 ❌","632: even ✅ but 6+3+2=11 ❌","332: even ✅ but 3+3+2=8 ❌","Answer: D ✅"],
+sa:"444: زوجي ✅ و 4+4+4=12 قابل للقسمة على 3 ✅"}),
+
+Object.freeze({src:'exam',tag:'Cairo-Mokatam 25',sec:'Combined Rules',
+q:"The number ________ is divisible by both 4 and 5.",
+qa:"أي الأعداد التالية قابل للقسمة على 4 و5 معاً؟",
+o:["A. 200","B. 315","C. 210","D. 745"],c:0,
+s:["Must end in 0 or 5 (÷5) AND last two digits ÷4","200: ends 0 ✅, last two=00 ÷4 ✅ → ✅✅","315: odd (÷4? last two=15 R3 ❌)","210: ends 0 ✅ but 10÷4=2 R2 ❌","745: ends 5 ✅ but 45÷4=11 R1 ❌","Answer: A ✅"],
+sa:"200 ينتهي بـ0 وآخر رقمين 00 قابل للقسمة على 4 ✅"}),
+
+// ---- FACTORS & MULTIPLES ----
+Object.freeze({src:'book',tag:'Example 3',sec:'Factors & Multiples',
+q:"If 8 × 9 = 72, then 72 is divisible by ________.",
+qa:"إذا كان 8×9=72 فإن 72 قابل للقسمة على ________",
+o:["A. 2 and 4","B. 8 and 9","C. 3 and 6","D. 5 and 10"],c:1,
+s:["3×5=15 → 15 is divisible by 3 and 5 (same logic)","8×9=72 → 72 is divisible by 8 and 9","Answer: B ✅"],
+sa:"إذا كان 8×9=72 فإن 72 قابل للقسمة على 8 و9 (هما عاملاه) ✅"}),
+
+Object.freeze({src:'book',tag:'Example 3',sec:'Factors & Multiples',
+q:"If 36 is a multiple of 9, then 36 is ________ by 9.",
+qa:"إذا كان 36 مضاعفاً لـ9، فإن 36 ________ على 9",
+o:["A. a factor","B. divisible","C. a multiple","D. not divisible"],c:1,
+s:["'is a multiple of' ≡ 'is divisible by'","If 36 is a multiple of 9 → 36 is divisible by 9","Answer: B ✅"],
+sa:"مضاعف = قابل للقسمة على. إذا كان 36 مضاعفاً لـ9 فهو قابل للقسمة على 9 ✅"}),
+
+Object.freeze({src:'book',tag:'Example 3',sec:'Factors & Multiples',
+q:"If 412 is divisible by 4, then 4 is called a ________ of 412.",
+qa:"إذا كان 412 قابلاً للقسمة على 4، فإن 4 يسمى ________ لـ412",
+o:["A. multiple","B. divisible","C. factor","D. remainder"],c:2,
+s:["If a number divides another exactly → it is a FACTOR of that number","412 ÷ 4 = 103 R0 → 4 is a FACTOR of 412","Answer: C ✅"],
+sa:"إذا قسم عدد عدداً آخر بدون باقٍ فهو عامل له. 4 عامل لـ412 ✅"}),
+
+Object.freeze({src:'book',tag:'Check Your Understanding',sec:'Factors & Multiples',
+q:"If 5 × 7 = 35, then 35 is divisible by ________.",
+qa:"إذا كان 5×7=35 فإن 35 قابل للقسمة على ________",
+o:["A. 0","B. 3","C. 5","D. 30"],c:2,
+s:["5×7=35 → 5 and 7 are factors of 35","So 35 is divisible by 5 (and 7)","Answer: C ✅"],
+sa:"5×7=35 → 35 قابل للقسمة على 5 (و7) ✅"}),
+
+Object.freeze({src:'book',tag:'Check Your Understanding',sec:'Factors & Multiples',
+q:"If 5 × 7 = 35, then 7 is a ________ of 35.",
+qa:"إذا كان 5×7=35 فإن 7 يعتبر ________ لـ35",
+o:["A. factor","B. multiple","C. divisible","D. remainder"],c:0,
+s:["5×7=35 → 5 and 7 are FACTORS of 35","7 divides 35 exactly (35÷7=5 R0)","Answer: A ✅"],
+sa:"7 عامل (factor) لـ35 لأن 35÷7=5 بدون باقٍ ✅"}),
+
+Object.freeze({src:'exam',tag:'Special Cases',sec:'Factors & Multiples',
+q:"Each whole number is divisible by ________.",
+qa:"كل عدد صحيح قابل للقسمة على ________",
+o:["A. 0","B. 1","C. 2","D. 5"],c:1,
+s:["Special Remark 1: Each whole number is divisible by 1","Any number ÷ 1 = same number with remainder 0","Answer: B ✅"],
+sa:"كل عدد صحيح قابل للقسمة على 1 ✅"})
+]);
+
+// =================== STATE ===================
+let _n='',_li=0,_cq=0,_sc=0,_ua=[],_ti=null,_qs=0,_st=0,_ms=0,_pts=0,_mode='n',_qq=[],_lsw=[],_ra2=[],_sCtx=null,_dr=false;
+const _so=[],_si={},_pal=['#00b894','#0984e3','#6c3fc5','#e17055','#fd79a8','#00cec9','#8e44ad','#ff4757'];
+_Q.forEach(q=>{if(!_so.includes(q.sec))_so.push(q.sec);});
+_so.forEach((s,i)=>{_si[s]=i;});
+function _bs(i){const c=_pal[i%_pal.length];return `background:${c}1a;color:${c};`;}
+function _ss(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+function _pt(f,t){try{const c=new(window.AudioContext||window.webkitAudioContext)();let x=c.currentTime;f.forEach((v,i)=>{const o=c.createOscillator(),g=c.createGain();o.type=t||'sine';o.frequency.value=v;g.gain.setValueAtTime(0.18,x+i*0.12);g.gain.exponentialRampToValueAtTime(0.001,x+i*0.12+0.22);o.connect(g);g.connect(c.destination);o.start(x+i*0.12);o.stop(x+i*0.12+0.25);});}catch(e){}}
+function _pc(){_pt([523.25,659.25,783.99],'sine');}
+function _pw(){_pt([300,190],'sawtooth');}
+function _psk(){_pt([659.25,783.99,987.77,1318.51],'triangle');}
+function _sl(){const v=document.getElementById('studentName').value.trim();if(!v){document.getElementById('studentName').style.borderColor='var(--red)';return;}_n=v;_li=0;document.getElementById('lessonTotal').textContent=_LS.length;_ss('lessonScreen');_rl();}
+function _rl(){const s=_LS[_li];document.getElementById('lessonNum').textContent=_li+1;document.getElementById('lessonProgressFill').style.width=((_li+1)/_LS.length*100)+'%';document.getElementById('lessonCardContent').innerHTML=`<div class="slide-title">${s.t}</div>${s.h}`;document.getElementById('btnLessonBack').disabled=_li===0;const f=document.getElementById('btnLessonFwd');if(_li===_LS.length-1){f.textContent='🚀 Start the Quiz!';f.className='btn-lesson go-quiz';}else{f.textContent='Next ➡️';f.className='btn-lesson fwd';}window.scrollTo(0,0);}
+function _lb(){if(_li>0){_li--;_rl();}}
+function _lf(){if(_li<_LS.length-1){_li++;_rl();}else _smq();}
+function _smq(){_mode='n';_qq=[..._Q];_cq=0;_sc=0;_ua=[];_st=0;_ms=0;_pts=0;_ss('quizScreen');document.getElementById('qTotal').textContent=_qq.length;document.getElementById('scoreLabel').textContent='OUT OF '+_qq.length;_lq();}
+function _lt(){clearInterval(_ti);_qs=Date.now();document.getElementById('qTimer').textContent='0';_ti=setInterval(()=>{document.getElementById('qTimer').textContent=Math.floor((Date.now()-_qs)/1000);},1000);}
+function _stm(){clearInterval(_ti);return Math.round((Date.now()-_qs)/1000);}
+function _ts(){const b=document.getElementById('scratchpadBox');const sh=b.style.display==='none'||!b.style.display;b.style.display=sh?'block':'none';if(sh)_esp();}
+function _esp(){const cv=document.getElementById('scratchCanvas');const r=cv.getBoundingClientRect();cv.width=r.width;cv.height=180;_sCtx=cv.getContext('2d');_sCtx.strokeStyle='#2d3436';_sCtx.lineWidth=3;_sCtx.lineCap='round';_sCtx.lineJoin='round';cv.onpointerdown=e=>{_dr=true;_sCtx.beginPath();_sCtx.moveTo(e.offsetX,e.offsetY);};cv.onpointermove=e=>{if(!_dr)return;_sCtx.lineTo(e.offsetX,e.offsetY);_sCtx.stroke();};cv.onpointerup=()=>{_dr=false;};cv.onpointerleave=()=>{_dr=false;};}
+function _cs(){if(_sCtx)_sCtx.clearRect(0,0,_sCtx.canvas.width,_sCtx.canvas.height);}
+function _rsp(){document.getElementById('scratchpadBox').style.display='none';if(_sCtx)_cs();}
+function _lq(){const q=_qq[_cq];document.getElementById('qTotal').textContent=_qq.length;document.getElementById('qNum').textContent=_cq+1;document.getElementById('qNumLabel').textContent='Q'+(_cq+1);document.getElementById('streakLive').textContent=_st;document.getElementById('pointsLive').textContent=_pts;document.getElementById('progressFill').style.width=(_cq/_qq.length*100)+'%';document.getElementById('qText').textContent=q.q;document.getElementById('qAr').textContent=q.qa||'';let bd=`<div class="topic-badge" style="${_bs(_si[q.sec]??0)}">${q.sec}</div>`;if(q.src==='exam')bd+=`<span class="source-tag exam">📍 Exam${q.tag?' — '+q.tag:''}</span>`;else if(q.src==='book')bd+=`<span class="source-tag book">📘 Book${q.tag?' — '+q.tag:''}</span>`;else bd+=`<span class="source-tag extra">➕ Extra</span>`;document.getElementById('badgeRow').innerHTML=bd;document.getElementById('stepsBox').style.display='none';document.getElementById('feedbackBox').style.display='none';document.getElementById('feedbackBox').className='feedback-box';document.getElementById('btnNext').style.display='none';_rsp();const g=document.getElementById('optionsGrid');g.innerHTML='';q.o.forEach((op,i)=>{const b=document.createElement('button');b.className='option-btn';b.textContent=op;b.onclick=()=>_sa(i);g.appendChild(b);});_lt();}
+function _sh(){const q=_qq[_cq];const b=document.getElementById('stepsBox');b.innerHTML=`<div class="steps-title">💡 Hint (Step by Step):</div><ol>${q.s.map(x=>`<li>${x}</li>`).join('')}</ol>${q.sa?`<div class="ar" style="margin-top:6px">🇪🇬 ${q.sa}</div>`:''}`;b.style.display='block';}
+function _sa(i){const q=_qq[_cq];const el=_stm();const bs=document.querySelectorAll('.option-btn');bs.forEach(b=>b.disabled=true);const ok=i===q.c;bs[i].classList.add(ok?'correct':'wrong');if(!ok)bs[q.c].classList.add('correct');const rec={q:q.q,qa:q.qa||'',ch:q.o[i],co:q.o[q.c],ok:ok,t:el,sec:q.sec,qo:q};let bm='';if(ok){_sc++;_pts+=10;_st++;if(_st>_ms)_ms=_st;if(_st>0&&_st%5===0){_pts+=20;bm=` 🔥 ${_st} streak! +20 bonus!`;_psk();}else _pc();}else{_st=0;_pw();}if(_mode==='r')_ra2.push(rec);else _ua.push(rec);document.getElementById('streakLive').textContent=_st;document.getElementById('pointsLive').textContent=_pts;const fb=document.getElementById('feedbackBox');fb.className='feedback-box '+(ok?'correct':'wrong');fb.innerHTML=ok?`✅ Correct! 🌟 (${el}s) +10 pts${bm}`:`❌ Correct answer: <strong>${q.o[q.c]}</strong> (${el}s)<div class="ar">الإجابة الصحيحة: ${q.o[q.c]}</div>`;fb.style.display='block';document.getElementById('btnNext').style.display='block';}
+function _nq(){_cq++;if(_cq<_qq.length)_lq();else if(_mode==='r')_srr();else _sres();}
+function _sres(){_ss('resultScreen');const tot=_qq.length,wr=tot-_sc,pct=_sc/tot;const tt=_ua.reduce((s,a)=>s+(a.t||0),0),avg=_ua.length?Math.round(tt/_ua.length):0;document.getElementById('scoreNum').textContent=_sc;document.getElementById('scoreLabel').textContent='OUT OF '+tot;document.getElementById('statCorrect').textContent=_sc;document.getElementById('statWrong').textContent=wr;document.getElementById('statAvgTime').textContent=avg+'s';document.getElementById('resultName').textContent='👤 '+_n;let em='🏆',ti='Outstanding!',gm='Perfect! 🎉';if(pct<1&&pct>=0.9){em='🥇';ti='Excellent!';gm='Almost perfect! 🌟';}else if(pct>=0.7){em='😊';ti='Good Job!';gm='Great effort! 💪';}else if(pct>=0.5){em='📚';ti='Keep Practicing!';gm='راجع قواعد القسمة وحاول تاني! 🔄';}else{em='💡';ti="Don't Give Up!";gm='راجع الشرح وحاول تاني! 🌈';}document.getElementById('resultEmoji').textContent=em;document.getElementById('resultTitle').textContent=ti;document.getElementById('gradeMsg').textContent=gm;const st=Math.round(pct*5);document.getElementById('starRow').innerHTML=Array.from({length:5},(_,i)=>`<span style="animation:pop .4s ease ${i*0.1}s both;display:inline-block">${i<st?'⭐':'☆'}</span>`).join('');const bg=[];if(pct>=1)bg.push('🏆 Divisibility Master');if(_ms>=5)bg.push('🔥 Streak Hero');if(avg<=10&&pct>=0.7)bg.push('⚡ Speed Star');if(bg.length===0)bg.push('🌟 Quiz Completed');document.getElementById('badgesRow').innerHTML=bg.map(b=>`<div class="badge-chip">${b}</div>`).join('');const bySec={};_ua.forEach(a=>{if(!bySec[a.sec])bySec[a.sec]={c:0,t:0};bySec[a.sec].t++;if(a.ok)bySec[a.sec].c++;});const str=[],wk=[];Object.keys(bySec).forEach(sec=>{const s=bySec[sec];if(s.c===s.t)str.push(sec);else wk.push({sec,acc:s.c/s.t});});wk.sort((a,b)=>a.acc-b.acc);document.getElementById('repAccuracy').textContent=Math.round(pct*100)+'%';const spd=avg<=8?'⚡ Fast':avg<=15?'👍 Good':'🐢 Steady';document.getElementById('repSpeed').textContent=spd+' ('+avg+'s avg)';document.getElementById('repStrengths').textContent=str.length?str.join(', '):'—';document.getElementById('repWeak').textContent=wk.length?wk.map(w=>w.sec).join(', '):'None! 🎉';document.getElementById('repSuggestion').textContent=wk.length===0?'👉 Excellent! You mastered all divisibility rules! 🎉':`👉 Review "${wk[0].sec}" rule carefully and try again!`;const wa=_ua.filter(a=>!a.ok);if(wa.length>0){document.getElementById('correctionsCard').style.display='block';document.getElementById('correctionsList').innerHTML=wa.map(a=>`<div class="correction-item"><div class="corr-q">Q: ${a.q.split('\n')[0]}</div><div class="corr-your">❌ Your answer: ${a.ch} (${a.t}s)</div><div class="corr-right">✅ Correct: ${a.co}</div></div>`).join('');document.getElementById('btnRetryWrong').classList.remove('disabled');document.getElementById('btnRetryWrong').textContent=`🔁 Retry ${wa.length} Wrong Question${wa.length>1?'s':''}`;}else{document.getElementById('correctionsCard').style.display='none';document.getElementById('btnRetryWrong').classList.add('disabled');document.getElementById('btnRetryWrong').textContent='🎉 No wrong answers!';}const msg=encodeURIComponent(`📖 Grade 6 — Unit 1 Lesson 1: Divisibility — Engineer Nadeim\n👤 Student: ${_n}\n🎯 Score: ${_sc}/${tot} (${Math.round(pct*100)}%)\n⭐ Points: ${_pts} | 🔥 Best Streak: ${_ms}\n⏱️ Avg: ${avg}s\n🏅 Badges: ${bg.join(', ')}\n`+(wk.length?`📌 Needs practice: ${wk.map(w=>w.sec).join(', ')}\n`:'')+(wa.length>0?`\n📝 Wrong Qs:\n`+wa.map(a=>`• ${a.q.split('\n')[0].substring(0,40)} → ✅ ${a.co}`).join('\n'):`\n🌟 All correct!`));document.getElementById('waLink').href=`https://wa.me/201061782782?text=${msg}`;}
+function _rw(){const wq=_ua.filter(a=>!a.ok).map(a=>a.qo);if(wq.length===0)return;_mode='r';_qq=wq;_cq=0;_ra2=[];_st=0;_ss('quizScreen');document.getElementById('qTotal').textContent=wq.length;_lq();}
+function _ra(){if(_lsw.length===0)return;_mode='r';_qq=_lsw;_cq=0;_ra2=[];_st=0;_ss('quizScreen');document.getElementById('qTotal').textContent=_lsw.length;_lq();}
+function _srr(){const fx=_ra2.filter(a=>a.ok).length;const sw=_ra2.filter(a=>!a.ok);_lsw=sw.map(a=>a.qo);document.getElementById('retryName').textContent='👤 '+_n;document.getElementById('retryScoreNum').textContent=fx;document.getElementById('retryScoreLabel').textContent='OUT OF '+_ra2.length+' FIXED';if(sw.length===0){document.getElementById('retryEmoji').textContent='🎉';document.getElementById('retryMsg').textContent=`You fixed all ${fx}! Perfect! 🌟`;document.getElementById('btnRetryAgain').style.display='none';}else{document.getElementById('retryEmoji').textContent='💪';document.getElementById('retryMsg').textContent=`Fixed ${fx}/${_ra2.length}. ${sw.length} still need practice!`;document.getElementById('btnRetryAgain').style.display='block';}_ss('retryResultScreen');}
+function _rq(){_smq();}
+window._sl=_sl;window._lb=_lb;window._lf=_lf;window._sh=_sh;window._ts=_ts;window._cs=_cs;window._nq=_nq;window._rw=_rw;window._ra=_ra;window._rq=_rq;window._ss=_ss;
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{if(e.key==='F12'||(e.ctrlKey&&['u','s','i','j','p'].includes(e.key.toLowerCase()))){e.preventDefault();}});
+})();
+</script>
+</body>
+</html>
